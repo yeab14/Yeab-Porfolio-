@@ -1,5 +1,6 @@
 import { certifications } from "@/utils/data/certifications";
 import { education } from "@/utils/data/education";
+import { personalData } from "@/utils/data/personal-data";
 import SectionHeading from "../../helper/section-heading";
 
 function Credentials() {
@@ -36,6 +37,15 @@ function Credentials() {
       </div>
 
       <div className="mt-4 border-t border-white/10 pt-8">
+        <p className="text-[11px] uppercase tracking-[0.22em] text-[#d6b48a]">Languages</p>
+        <ul className="mt-4 space-y-1 text-[#f4efe6]">
+          {personalData.languages.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-8 border-t border-white/10 pt-8">
         <p className="text-[11px] uppercase tracking-[0.22em] text-[#d6b48a]">Certificates</p>
         {certifications.map((item) => (
           <article key={item.id} className="mt-6 max-w-3xl border-t border-white/10 pt-6 first-of-type:border-t-0 first-of-type:pt-4">

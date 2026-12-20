@@ -9,11 +9,11 @@ function Experience() {
         index="01"
         eyebrow="Experience"
         title="Where I have worked"
-        summary="My current role is at Zagoal. Before that I worked at Inspur and Kegebrew."
+        summary="Nearly three years of professional experience, from Node.js and Spring Boot services to leading a 16-service platform."
       />
-      <div className="mt-4">
-        {experiences.map((experience) => (
-          <ExperienceCard key={experience.id} experience={experience} />
+      <div className="mt-12">
+        {experiences.map((experience, index) => (
+          <ExperienceCard key={experience.id} experience={experience} last={index === experiences.length - 1} />
         ))}
       </div>
     </section>

@@ -1,19 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const links = [
-  { href: "/#services", label: "Services" },
   { href: "/#experience", label: "Experience" },
   { href: "/#systems", label: "Systems" },
-  { href: "/#expertise", label: "Expertise" },
+  { href: "/#services", label: "Approach" },
+  { href: "/#expertise", label: "Skills" },
   { href: "/#education", label: "Education" },
   { href: "/#contact", label: "Contact", emphasis: true },
 ];
 
 function Navbar() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(window.scrollY / max, 1) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = links.map((link) => link.href.replace("/#", ""));
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-30% 0px -60% 0px" }
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   const close = () => setOpen(false);
 
@@ -36,8 +64,13 @@ function Navbar() {
               className={
                 link.emphasis
                   ? "border border-[#d6b48a]/70 px-3 py-1.5 text-sm text-[#d6b48a] transition hover:bg-[#d6b48a] hover:text-[#1a1610]"
-                  : "text-sm text-[#d9d3c8] transition hover:text-[#f4efe6]"
+                  : `text-sm transition hover:text-[#f4efe6] ${
+                      active === link.href.replace("/#", "")
+                        ? "text-[#d6b48a]"
+                        : "text-[#d9d3c8]"
+                    }`
               }
+              aria-current={active === link.href.replace("/#", "") ? "true" : undefined}
             >
               {link.label}
             </Link>
@@ -54,6 +87,12 @@ function Navbar() {
           {open ? "Close" : "Menu"}
         </button>
       </div>
+
+      <div
+        className="absolute bottom-0 left-0 h-px origin-left bg-[#d6b48a]"
+        style={{ transform: `scaleX(${progress})`, width: "100%" }}
+        aria-hidden
+      />
 
       {open ? (
         <nav

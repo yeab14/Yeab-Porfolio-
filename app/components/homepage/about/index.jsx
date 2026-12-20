@@ -181,7 +181,7 @@ function AboutSection() {
     >
       <div className="max-w-3xl">
         <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#d6b48a]">
-          Services
+          Approach
         </p>
         <h2 className="mt-4 font-serif text-4xl leading-[1.05] text-[#f4efe6] md:text-5xl">
           How I design a system
