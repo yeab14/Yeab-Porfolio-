@@ -68,3 +68,94 @@ body {
     opacity: 0;
   }
 }
+
+/* ---------- presentation layer ---------- */
+.text-gold {
+  background: linear-gradient(100deg, #f1dcb9 0%, #d6b48a 45%, #b98d57 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: -4rem -6rem auto -6rem;
+  height: 38rem;
+  pointer-events: none;
+  background:
+    radial-gradient(40rem 22rem at 78% 18%, rgba(214, 180, 138, 0.16), transparent 70%),
+    radial-gradient(28rem 18rem at 8% 0%, rgba(214, 180, 138, 0.07), transparent 70%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #7fd8a0;
+  box-shadow: 0 0 0 0 rgba(127, 216, 160, 0.6);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 8px rgba(127, 216, 160, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(127, 216, 160, 0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+.card-hover {
+  position: relative;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.card-hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 0;
+  background: #d6b48a;
+  transition: width 0.4s ease;
+}
+
+.card-hover:hover {
+  background-color: #0e120f;
+}
+
+.card-hover:hover::after {
+  width: 100%;
+}
+
+.arch-dot {
+  offset-distance: 0%;
+  opacity: 0;
+  animation: arch-travel 3.2s linear infinite;
+}
+
+@keyframes arch-travel {
+  0% { offset-distance: 0%; opacity: 0; }
+  8% { opacity: 1; }
+  30% { offset-distance: 100%; opacity: 0; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+.timeline-dot {
+  box-shadow: 0 0 0 4px #090b0a, 0 0 14px rgba(214, 180, 138, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .arch-dot, .pulse-dot { animation: none; }
+  .arch-dot { opacity: 0; }
+}

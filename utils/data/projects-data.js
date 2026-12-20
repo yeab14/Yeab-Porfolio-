@@ -1,62 +1,70 @@
 export const projectsData = [
   {
     id: 1,
+    diagram: true,
+    metrics: [
+      { value: "16", label: "services" },
+      { value: "~1,260", label: "API endpoints" },
+      { value: "13", label: "PostgreSQL databases" },
+      { value: "~6,400", label: "automated tests" },
+    ],
     name: "Booking platform",
     client: "Zagoal",
     role: "Lead Backend Software Engineer",
     summary:
-      "The platform books stays, activities, dining, entertainment, and transport. Each of those is its own service.",
+      "A lifestyle booking platform for accommodation, activities, dining, entertainment, and transport, built as 16 NestJS services.",
     paragraphs: [
-      "Requests that need an immediate answer go through NestJS and REST. Work that can wait goes to Kafka. The booking and the event are saved in the same database transaction, using the outbox pattern. An idempotency key stops a retry from creating a second booking.",
-      "If a provider is slow, the service uses a circuit breaker, backoff, and a limit on how much work it accepts. Queues have priorities and capacity limits. Releases go out gradually. We follow requests with trace IDs, health checks, and metrics. The data layer is PostgreSQL, Redis, and Neo4j. Services run in Docker, and CI/CD is on GCP.",
+      "Services talk to each other through Kafka. To avoid lost events and duplicate processing, the platform uses the Outbox Pattern, idempotency, and transactional workflows.",
+      "Circuit breakers, exponential backoff, and backpressure contain failures and overload between services. Priority queues, capacity limits, and staged rollouts control load and release risk. Correlation and trace IDs, health checks, and real-time metrics make requests traceable across services.",
     ],
-    tools: [
-      "NestJS",
-      "TypeScript",
-      "TypeORM",
-      "PostgreSQL",
-      "Redis",
-      "Kafka",
-      "Bull Queue",
-      "Neo4j",
-      "Docker",
-      "GCP",
-    ],
+    tools: ["NestJS","TypeScript","Kafka","PostgreSQL","Redis","Neo4j","Bull Queue","TypeORM","Docker","GitHub Actions","GCP"],
   },
   {
     id: 2,
-    name: "Online shop and port delivery",
+    name: "E-commerce and port delivery systems",
     client: "Inspur",
     role: "Software Engineer",
     summary:
-      "Two related systems: an online shop, and logistics for a port delivery system.",
+      "Backend services across 3 enterprise systems: e-commerce, port delivery, and integrated e-commerce.",
     paragraphs: [
-      "The shop services are Spring Boot on MySQL. Schema changes go through Liquibase. Redis is the cache. Nginx and Docker sit in front of the app.",
-      "The port delivery services use PostgreSQL, Spring Cloud Config, and Kafka. I also worked on their performance. A second shop system handles live orders and payments, again with Redis, Liquibase, and Nginx.",
+      "For the Port Delivery System I optimised logistics services using PostgreSQL, Kafka, and Spring Cloud Config. For real-time orders and transactions I used Spring Boot, Redis, Liquibase, and Nginx to secure and support them.",
     ],
-    tools: [
-      "Java",
-      "Spring Boot",
-      "Spring Cloud",
-      "PostgreSQL",
-      "MySQL",
-      "Kafka",
-      "Redis",
-      "Liquibase",
-      "Nginx",
-      "Docker",
-    ],
+    tools: ["Java","Spring Boot","Spring Cloud Config","PostgreSQL","Kafka","Redis","Liquibase","Nginx"],
   },
   {
     id: 3,
-    name: "Housing, credit, and taxi admin",
+    name: "Housing, credit, and taxi administration",
     client: "Kegebrew Technology Solution",
     role: "Software Developer",
     summary:
-      "Three products: a housing site, a consumer credit system, and an admin panel for taxi bookings.",
+      "Node.js backends for 3 business systems: affordable housing, consumer credit, and taxi booking administration.",
     paragraphs: [
-      "I built the Node.js backends for all three. The taxi admin shows live booking data. The screens were React and Next.js, with Apollo Client and Redux.",
+      "I added real-time data management to the taxi administration system, whose screens use React, Next.js, and Redux.",
     ],
-    tools: ["Node.js", "React", "Next.js", "Apollo Client", "Redux"],
+    tools: ["Node.js","React","Next.js","Redux"],
+  },
+  {
+    id: 4,
+    name: "Telebirr payment integration",
+    client: "Selected project · 2025",
+    role: "Payments integration",
+    summary:
+      "The order creation flow for a mobile money payment API.",
+    paragraphs: [
+      "Token retrieval, SHA256withRSA request signing, and checkout URL generation.",
+    ],
+    tools: ["Java", "Spring Boot", "WebClient"],
+  },
+  {
+    id: 5,
+    name: "Database deadlock handling",
+    client: "University team project · 2026",
+    role: "Concurrency and transactions",
+    summary:
+      "Keeping concurrent transactions finishing when the database resolves deadlocks.",
+    paragraphs: [
+      "Restarting deadlocked tasks raised completion from 24 to 30 of 30 concurrent transaction tasks. I added backoff and a fair queue against starvation.",
+    ],
+    tools: ["Java", "JDBC", "PostgreSQL"],
   },
 ];

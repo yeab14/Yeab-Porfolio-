@@ -1,8 +1,17 @@
-function ExperienceCard({ experience }) {
+function ExperienceCard({ experience, last }) {
   const current = experience.duration.includes("Present");
 
   return (
-    <article className="border-t border-white/10 py-10 md:py-12">
+    <article className="relative pb-12 pl-8 pt-2 md:pl-12">
+      {!last ? (
+        <span className="absolute bottom-0 left-[5px] top-5 w-px bg-gradient-to-b from-[#d6b48a]/60 to-white/10" aria-hidden />
+      ) : null}
+      <span
+        className={`timeline-dot absolute left-0 top-[0.85rem] h-[11px] w-[11px] rounded-full ${
+          current ? "bg-[#d6b48a]" : "border border-[#d6b48a] bg-[#090b0a]"
+        }`}
+        aria-hidden
+      />
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
           {current ? (
